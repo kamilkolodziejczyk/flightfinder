@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlightFinder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>FlightFinder</h1>
+        <p>
+          Wyszukuj loty z wybranego lotniska do dowolnej destynacji w Europie i
+          sortuj oferty po cenie.
+        </p>
+      </header>
+
+      <section class="search-panel" aria-label="Wyszukiwarka lotów">
+        <form id="search-form">
+          <div class="field-group">
+            <label for="origin">Lotnisko wylotu</label>
+            <select id="origin" required>
+              <option value="">Wybierz lotnisko</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="start-date">Data od</label>
+            <input type="date" id="start-date" required />
+          </div>
+
+          <div class="field-group">
+            <label for="end-date">Data do</label>
+            <input type="date" id="end-date" required />
+          </div>
+
+          <div class="field-group">
+            <label for="sort-order">Sortowanie cen</label>
+            <select id="sort-order">
+              <option value="asc">Od najtańszych</option>
+              <option value="desc">Od najdroższych</option>
+            </select>
+          </div>
+
+          <button type="submit">Szukaj lotów</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Oferty</h2>
+        <p id="summary" class="summary"></p>
+        <ul id="results" class="results" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
